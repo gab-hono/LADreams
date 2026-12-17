@@ -51,7 +51,7 @@ export default async function ReservationDetailPage({ params }: PageProps<"/admi
           </p>
           {(reservation.status === "PENDING" || reservation.status === "FAILED") && (
             <form action={startCheckoutAction.bind(null, reservation.id)}>
-              <button type="submit" className="rounded-lg bg-brand px-3 py-1.5 text-sm text-white hover:bg-brand-dark">
+              <button type="submit" className="whitespace-nowrap rounded-lg bg-brand px-3 py-1.5 text-sm text-white hover:bg-brand-dark">
                 Payer avec Stripe
               </button>
             </form>
@@ -101,10 +101,12 @@ export default async function ReservationDetailPage({ params }: PageProps<"/admi
           {reservation.logs.map((log) => {
             const { label, tone } = operationLabel(log.type);
             return (
-              <li key={log.id} className="grid gap-1 px-4 py-3 text-sm md:grid-cols-[150px_200px_1fr] md:gap-4">
-                <span className="text-slate-500">{formatDateTime(log.createdAt)}</span>
-                <span className={`font-medium ${tone}`}>{label}</span>
-                <span className="text-slate-700">{log.message}</span>
+              <li key={log.id} className="space-y-0.5 px-4 py-3 text-sm">
+                <p className="flex flex-wrap items-baseline gap-x-3">
+                  <span className="text-slate-500">{formatDateTime(log.createdAt)}</span>
+                  <span className={`font-medium ${tone}`}>{label}</span>
+                </p>
+                <p className="text-slate-700">{log.message}</p>
               </li>
             );
           })}
