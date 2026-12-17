@@ -13,3 +13,8 @@ export function formatDuration(minutes: number): string {
   const rest = minutes % 60;
   return rest === 0 ? `${hours} h` : `${hours} h ${String(rest).padStart(2, "0")}`;
 }
+
+// Horodatage d'une opération (stocké en UTC), affiché à l'heure de l'agence
+export function formatDateTime(date: Date): string {
+  return new Intl.DateTimeFormat("fr-FR", { dateStyle: "short", timeStyle: "medium", timeZone: "Europe/Paris" }).format(date);
+}
