@@ -1,4 +1,4 @@
-export function formaterPrix(centimes: number): string {
+export function formatPrice(centimes: number): string {
   if (!Number.isInteger(centimes)) {
     throw new Error("Le montant doit être un entier exprimé en centimes.");
   }
