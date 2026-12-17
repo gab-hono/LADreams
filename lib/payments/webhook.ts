@@ -7,8 +7,11 @@ import type { Prisma } from "@/lib/generated/prisma/client";
 type Tx = Prisma.TransactionClient;
 export type WebhookResult = "processed" | "duplicate" | "ignored";
 
-function reservationIdOf(object: { metadata?: Stripe.Metadata | null }): string | null {
-  return object.metadata?.reservationId ?? null;
+// La réservation est retrouvée par son identifiant, ou à défaut par sa référence (ex. "RES-003")
+async function lookupReservation(client: Tx, metadata?: Stripe.Metadata | null) {
+  if (metadata?.reservationId) return client.reservation.findUnique({ where: { id: metadata.reservationId } });
+  if (metadata?.reference) return client.reservation.findUnique({ where: { reference: metadata.reference } });
+  return null;
 }
 
 function isUniqueViolation(error: unknown): boolean {
@@ -21,12 +24,11 @@ async function addLog(tx: Tx, reservationId: string | null, type: string, messag
 
 // Retrouve la réservation visée ; si elle n'existe pas, l'événement est tracé sans rien modifier
 async function findReservation(tx: Tx, object: { id: string; metadata?: Stripe.Metadata | null }, eventType: string) {
-  const reservationId = reservationIdOf(object);
-  const reservation = reservationId ? await tx.reservation.findUnique({ where: { id: reservationId } }) : null;
+  const reservation = await lookupReservation(tx, object.metadata);
   if (!reservation) {
     await addLog(tx, null, "RESERVATION_INEXISTANTE",
       `Notification ${eventType} reçue pour une réservation inconnue. Aucune réservation n'a été modifiée.`,
-      { stripeObjectId: object.id, reservationId });
+      { stripeObjectId: object.id, metadata: object.metadata ?? null });
   }
   return reservation;
 }
@@ -110,10 +112,8 @@ async function handlePaymentFailed(tx: Tx, intent: Stripe.PaymentIntent, eventTy
 }
 
 async function logDuplicate(event: Stripe.Event) {
-  const reservationId = reservationIdOf(event.data.object as { metadata?: Stripe.Metadata | null });
-  const reservation = reservationId
-    ? await prisma.reservation.findUnique({ where: { id: reservationId }, select: { id: true } })
-    : null;
+  const { metadata } = event.data.object as { metadata?: Stripe.Metadata | null };
+  const reservation = await lookupReservation(prisma, metadata);
   await prisma.operationLog.create({
     data: {
       reservationId: reservation?.id ?? null,
