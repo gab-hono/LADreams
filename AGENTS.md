@@ -15,3 +15,33 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Contexte du projet
+
+Prototype réalisé pour le test technique L.A Dream Travel :
+`/vols` (exercice 1, recherche et réservation de vols) et `/admin` (exercice 2, suivi des paiements Stripe).
+
+## Stack
+
+Next.js 16 (App Router), TypeScript strict, Tailwind CSS 4, Prisma + PostgreSQL, Zod, Vitest.
+
+## Règles métier
+
+- Montants toujours en centimes (entiers), jamais en nombres à virgule.
+- Le prix final (marge comprise) est calculé côté serveur uniquement.
+- Les fournisseurs de vols implémentent l'interface `FlightProvider` (`lib/providers/`).
+- Le webhook Stripe est la source de vérité des paiements ; idempotence via `ProcessedEvent`.
+- Toute entrée externe est validée avec Zod côté serveur.
+
+## Conventions
+
+- Interface, documentation et commits en français.
+- Commits au format Conventional Commits : `feat:`, `fix:`, `docs:`, `test:`, `chore:`.
+- Aucun secret dans le dépôt : `.env` ignoré, `.env.example` tenu à jour.
+
+## Travailler avec l'IA
+
+- Proposer une seule modification à la fois, petite et expliquée.
+- Justifier chaque choix technique et chaque nouvelle dépendance.
+- Ne pas refactoriser ni ajouter de fonctionnalité non demandée.
+- Signaler tout code complexe ou difficile à expliquer en entretien.
