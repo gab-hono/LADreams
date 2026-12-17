@@ -40,6 +40,9 @@ export async function startCheckoutAction(reservationId: string) {
     mode: "payment",
     client_reference_id: reservation.id,
     metadata: { reservationId: reservation.id, reference: reservation.reference },
+    // Les mêmes métadonnées sur le paiement lui-même : un refus de carte (payment_intent.payment_failed)
+    // doit pouvoir être rattaché à la réservation
+    payment_intent_data: { metadata: { reservationId: reservation.id, reference: reservation.reference } },
     line_items: [
       {
         quantity: 1,
