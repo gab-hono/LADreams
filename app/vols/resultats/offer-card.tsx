@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { formatDate, formatDuration, formatTime } from "@/lib/domain/format";
 import { formatPrice } from "@/lib/domain/price";
 import type { PricedOffer } from "@/lib/domain/search";
+import { ChooseButton } from "./choose-button";
 
 const PROVIDER_LABELS = { duffel: "Duffel", mock: "Simulation" } as const;
 
@@ -40,12 +40,7 @@ export function OfferCard({ offer, passengers }: { offer: PricedOffer; passenger
           <p className="text-2xl font-bold text-brand">{formatPrice(offer.finalPriceCents)}</p>
           <p className="text-xs text-slate-500">Prix total pour {passengers} voyageur{passengers > 1 ? "s" : ""}</p>
         </div>
-        <Link
-          href={`/vols/reservation?offre=${encodeURIComponent(offer.id)}&fournisseur=${offer.provider}`}
-          className="rounded-lg bg-brand px-5 py-2.5 font-medium text-white hover:bg-brand-dark"
-        >
-          Choisir
-        </Link>
+        <ChooseButton offer={offer} passengers={passengers} />
       </div>
     </article>
   );

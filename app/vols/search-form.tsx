@@ -13,7 +13,6 @@ const inputClass =
 
 export function SearchForm() {
   const [roundTrip, setRoundTrip] = useState(false);
-  const today = new Date().toISOString().slice(0, 10);
 
   return (
     <form action="/vols/resultats" method="get" className="grid gap-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 md:grid-cols-2">
@@ -40,12 +39,12 @@ export function SearchForm() {
 
       <label className="grid gap-1 text-sm font-medium text-slate-700">
         Date de départ
-        <input type="date" name="departureDate" required min={today} className={inputClass} />
+        <input type="date" name="departureDate" required className={inputClass} />
       </label>
       {roundTrip && (
         <label className="grid gap-1 text-sm font-medium text-slate-700">
           Date de retour
-          <input type="date" name="returnDate" required min={today} className={inputClass} />
+          <input type="date" name="returnDate" required className={inputClass} />
         </label>
       )}
 

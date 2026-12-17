@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { getConfig } from "@/lib/config";
 import { searchFlights } from "@/lib/domain/search";
 import { searchSchema } from "@/lib/domain/search-schema";
@@ -16,6 +17,8 @@ function Notice({ tone, title, children }: { tone: "error" | "warning"; title: s
 }
 
 export default async function ResultsPage({ searchParams }: PageProps<"/vols/resultats">) {
+  // La validation compare les dates à la date du jour : la page dépend de chaque requête
+  await connection();
   const params = await searchParams;
   const parsed = searchSchema.safeParse({
     origin: params.origin,
