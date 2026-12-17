@@ -9,6 +9,7 @@ export interface SearchCriteria {
 }
 
 export interface Itinerary {
+  // Heures locales de l'aéroport, sans fuseau horaire (format "AAAA-MM-JJTHH:MM:SS", comme Duffel)
   departure: { airport: string; dateTime: string };
   arrival: { airport: string; dateTime: string };
   durationMinutes: number;

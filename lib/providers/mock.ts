@@ -23,12 +23,18 @@ function wait(ms: number, signal: AbortSignal): Promise<void> {
   });
 }
 
+// Ajoute des minutes à une heure locale "AAAA-MM-JJTHH:MM:SS".
+// Le calcul se fait en UTC pour ne pas dépendre du fuseau horaire du serveur.
+function addMinutes(localDateTime: string, minutes: number): string {
+  const date = new Date(`${localDateTime}Z`);
+  return new Date(date.getTime() + minutes * 60_000).toISOString().slice(0, 19);
+}
+
 function buildItinerary(from: string, to: string, date: string, entry: (typeof CATALOG)[number]): Itinerary {
-  const departure = new Date(`${date}T${entry.time}:00`);
-  const arrival = new Date(departure.getTime() + entry.durationMinutes * 60_000);
+  const departure = `${date}T${entry.time}:00`;
   return {
-    departure: { airport: from, dateTime: departure.toISOString() },
-    arrival: { airport: to, dateTime: arrival.toISOString() },
+    departure: { airport: from, dateTime: departure },
+    arrival: { airport: to, dateTime: addMinutes(departure, entry.durationMinutes) },
     durationMinutes: entry.durationMinutes,
     stops: entry.stops,
     airlines: [entry.airline],

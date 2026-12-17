@@ -32,4 +32,10 @@ describe("fournisseur simulé", () => {
     controller.abort(new Error("Délai dépassé"));
     await expect(promise).rejects.toThrow("Délai dépassé");
   });
+  
+  it("exprime les horaires en heure locale, indépendamment du serveur", async () => {
+    const [offer] = await mockProvider.search(criteria, signal);
+    expect(offer.itineraries[0].departure.dateTime).toBe("2027-01-15T07:15:00");
+    expect(offer.itineraries[0].arrival.dateTime).toBe("2027-01-15T09:30:00");
+    });
 });
