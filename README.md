@@ -97,6 +97,8 @@ flowchart LR
   WH --> DB
 ```
 
+Modèle de données, parcours de réservation et cycle de vie des statuts : voir [docs/conception.md](docs/conception.md).
+
 ```
 app/
   vols/                 Exercice 1 : recherche, résultats, parcours de réservation
