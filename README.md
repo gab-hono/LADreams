@@ -183,7 +183,7 @@ npm test
 - **Authentification `/admin` minimale** : un seul compte, HTTP Basic. En production : comptes nominatifs, sessions, rôles (voir exercice 3).
 - **Actualisation par interrogation** toutes les 5 secondes ; amélioration possible : Server-Sent Events.
 - **Tests** : pas de tests de bout en bout du navigateur (ex. Playwright) ; les parcours ont été vérifiés manuellement.
-- **Exercice 3 (bonus)** non réalisé.
+- **Exercice 3 (bonus)** non implémenté : proposition d'architecture dans [docs/exercice-3.md](docs/exercice-3.md) (rôles et permissions, isolation des données entre entreprises, circuit d'approbation, stratégie de tests).
 
 ## Utilisation de l'IA
 
