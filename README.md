@@ -16,13 +16,17 @@ Prototype réalisé pour le test technique **Développeur Full-Stack (alternance
 
 ## Aperçu
 
-| Recherche | Résultats | Changement de tarif |
+| Accueil | Recherche | Résultats |
 |---|---|---|
-| ![Recherche](docs/captures/recherche.png) | ![Résultats](docs/captures/resultats.png) | ![Changement de tarif](docs/captures/changement-tarif.png) |
+| ![Accueil](docs/captures/accueil.png) | ![Recherche](docs/captures/recherche.png) | ![Résultats](docs/captures/resultats.png) |
 
-| Tableau de bord agent | Fiche réservation | Mobile |
+| Changement de tarif | Tableau de bord agent | Fiche réservation |
 |---|---|---|
-| ![Tableau de bord](docs/captures/admin.png) | ![Fiche réservation](docs/captures/fiche-reservation.png) | ![Mobile](docs/captures/mobile.png) |
+| ![Changement de tarif](docs/captures/changement-tarif.png) | ![Tableau de bord](docs/captures/admin.png) | ![Fiche réservation](docs/captures/fiche-reservation.png) |
+
+| Mobile |
+|---|
+| ![Mobile](docs/captures/mobile.png) |
 
 ## Stack
 
