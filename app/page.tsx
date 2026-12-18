@@ -28,7 +28,8 @@ export default function HomePage() {
 
         <header className="relative mx-auto flex max-w-5xl items-center justify-between px-4 py-5">
           <span className="font-display text-lg font-semibold">L.A Dream Travel</span>
-          <Link href="/admin" className="text-sm text-white/80 underline-offset-4 hover:text-white hover:underline">
+          {/* Pas de préchargement : /admin répond 401 et le navigateur afficherait la fenêtre de connexion dès l'accueil. */}
+          <Link href="/admin" prefetch={false} className="text-sm text-white/80 underline-offset-4 hover:text-white hover:underline">
             Espace agent
           </Link>
         </header>
