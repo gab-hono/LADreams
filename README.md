@@ -7,6 +7,13 @@ Prototype réalisé pour le test technique **Développeur Full-Stack (alternance
 | `/vols` | 1 — Moteur de recherche et de réservation | Recherche multi-fournisseurs (Duffel en mode test + fournisseur simulé), comparaison, marge configurable, parcours de réservation invité en 5 étapes, gestion d'un changement de tarif |
 | `/admin` | 2 — Automatisation et interconnexion | Réservations synchronisées avec Stripe (mode test) par webhook : statuts automatiques, idempotence, scénarios d'erreur, tableau de bord et historique |
 
+## Démonstration en ligne
+
+**https://la-dreams.vercel.app** (base de démonstration dédiée, Stripe en mode test : aucun débit réel)
+
+- Espace client : rechercher un vol depuis l'accueil, par exemple CDG → MAD. L'offre **Iberia** (source « Simulation ») reproduit le changement de tarif 430 € → 495 €.
+- Espace agent : https://la-dreams.vercel.app/admin, identifiant `agent`, mot de passe communiqué par e-mail. « Payer avec Stripe » sur une réservation, puis carte `4242 4242 4242 4242` (date future, CVC quelconque) : le statut passe à « Payée » en quelques secondes, via le webhook.
+
 ## Aperçu
 
 | Recherche | Résultats | Changement de tarif |
@@ -160,7 +167,8 @@ Le tableau de bord affiche le montant total, encaissé (somme des paiements réu
 npm test
 ```
 
-Couverts : formatage et calcul de la marge, fournisseur simulé (dont la hausse de tarif et l'annulation), agrégation multi-fournisseurs (tri, délai dépassé, erreur), conversion des données Duffel, détection du changement de tarif, règles de rapprochement des paiements Stripe, indicateurs du tableau de bord.
+- **Tests unitaires** (sans base ni réseau) : formatage et calcul de la marge, fournisseur simulé (dont la hausse de tarif et l'annulation), agrégation multi-fournisseurs (tri, délai dépassé, erreur), conversion des données Duffel, détection du changement de tarif, règles de rapprochement des paiements Stripe, indicateurs du tableau de bord.
+- **Tests d'intégration du webhook Stripe** (`lib/payments/webhook.integration.test.ts`) : signature invalide ou absente (400), puis, sur une vraie base PostgreSQL, paiement confirmé, notification reçue deux fois, montant différent, paiement refusé puis nouvel essai, session expirée, réservation inexistante, et requête correctement signée de bout en bout. Les scénarios sur base ne s'exécutent que si `TEST_DATABASE_URL` pointe vers une base **dédiée** aux tests (migrée avec `DATABASE_URL="$TEST_DATABASE_URL" npx prisma migrate deploy`) ; sinon ils sont ignorés.
 
 ## Limitations connues
 
@@ -170,9 +178,8 @@ Couverts : formatage et calcul de la marge, fournisseur simulé (dont la hausse 
 - **Aucun e-mail** de confirmation envoyé.
 - **Authentification `/admin` minimale** : un seul compte, HTTP Basic. En production : comptes nominatifs, sessions, rôles (voir exercice 3).
 - **Actualisation par interrogation** toutes les 5 secondes ; amélioration possible : Server-Sent Events.
-- **Tests** : règles métier couvertes unitairement ; pas encore de tests d'intégration du webhook avec une base de test, ni de tests de bout en bout.
+- **Tests** : pas de tests de bout en bout du navigateur (ex. Playwright) ; les parcours ont été vérifiés manuellement.
 - **Exercice 3 (bonus)** non réalisé.
-- **Pas de démonstration en ligne** pour le moment.
 
 ## Utilisation de l'IA
 
